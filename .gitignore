@@ -1,0 +1,22 @@
+# Mix build artifacts (in any project folder)
+_build/
+deps/
+cover/
+doc/
+tmp/
+
+# VM crash dumps
+erl_crash.dump
+
+# Archive and package artifacts
+*.ez
+*.tar
+
+# Elixir language server / editor tooling caches
+.elixir_ls/
+.lexical/
+.expert/
+.dexter/
+
+# macOS
+.DS_Store
