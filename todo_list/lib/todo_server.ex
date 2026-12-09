@@ -1,7 +1,8 @@
 defmodule TodoServer do
   def start do
     tl = TodoList.new()
-    spawn(fn -> loop(tl) end)
+    pid = spawn(fn -> loop(tl) end)
+    Process.register(pid, :todo_server)
   end
 
   def loop(cur_tl) do
@@ -29,18 +30,19 @@ defmodule TodoServer do
     tl
   end
 
-  def add_entry(server_pid, entry) do
-    send(server_pid, {:add_entry, entry})
+  def add_entry(entry) do
+    send(:todo_server, {:add_entry, entry})
   end
 
-  def entries(server_pid, date) do
+  def entries(date) do
     send(
-      server_pid,
+      :todo_server,
       {self(), :entries, date}
     )
 
     receive do
       {:response, entries} -> entries
+      5000 -> {:error, :timeout}
     end
   end
 end
